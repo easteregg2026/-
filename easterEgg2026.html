@@ -1,0 +1,455 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>你好，我是彩蛋 :)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .container:hover {
+            transform: translateY(-5px);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+        
+        .description {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            line-height: 1.5;
+            font-size: 1.1rem;
+        }
+        
+        /* 注意事項區塊 */
+        .notice-section {
+            background: linear-gradient(135deg, #fff9e6, #fff3cd);
+            border-left: 5px solid #ffc107;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .notice-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .notice-icon {
+            background-color: #ffc107;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+        
+        .notice-title {
+            color: #856404;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .notice-content {
+            color: #856404;
+            line-height: 1.6;
+        }
+        
+        .notice-list {
+            list-style-type: none;
+            margin-top: 10px;
+        }
+        
+        .notice-list li {
+            margin-bottom: 8px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .notice-list li:before {
+            content: "•";
+            color: #ffc107;
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: -5px;
+        }
+        
+        /* 密碼表單區塊 */
+        .password-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .input-group {
+            position: relative;
+        }
+        
+        .input-group i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+        
+        input[type="password"] {
+            width: 100%;
+            padding: 18px 20px 18px 50px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="password"]:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+            outline: none;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(to right, #3498db, #2c3e50);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 18px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(to right, #2980b9, #1c2833);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 14px rgba(0, 0, 0, 0.1);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 500;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .error {
+            background-color: #ffeaea;
+            color: #e74c3c;
+            border-left: 5px solid #e74c3c;
+        }
+        
+        .success {
+            background-color: #eaffea;
+            color: #27ae60;
+            border-left: 5px solid #27ae60;
+        }
+        
+        /* 修改隱藏內容區塊 */
+        .hidden-content {
+            margin-top: 30px;
+            padding: 25px;
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            display: none;
+            animation: slideUp 0.5s ease;
+            text-align: left; /* 新增：整個區塊文字靠左 */
+        }
+        
+        .hidden-content h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .link-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .secret-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: white;
+            padding: 18px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #2c3e50;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .secret-link:hover {
+            border-color: #3498db;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .secret-link i {
+            color: #3498db;
+            font-size: 1.2rem;
+        }
+        
+        /* 修改提示區塊為靠左 */
+        .attempts-counter {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #e8f4fc;
+            border-radius: 12px;
+            border: 2px solid #d1e7ff;
+            text-align: left;
+            font-size: 0.95rem;
+            color: #2c3e50;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            animation: fadeIn 0.8s ease 0.3s both;
+        }
+
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .notice-section {
+                padding: 15px;
+            }
+            
+            .secret-link {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .secret-link i {
+                align-self: flex-end;
+            }
+        }
+        
+        footer {
+            margin-top: 30px;
+            color: #95a5a6;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-lock"></i> 恭喜你揾到彩蛋！</h1>
+        <p class="description">輸入正確密碼以查看隱藏內容。<br>密碼線索可從禮物盒尋找。</p>
+        
+        <!-- 注意事項區塊 -->
+        <div class="notice-section">
+            <div class="notice-header">
+                <div class="notice-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="notice-title">重要注意事項</div>
+            </div>
+            <div class="notice-content">
+                <p>使用本系統前，請務必閱讀以下事項：</p>
+                <ul class="notice-list">
+                    <li>密碼由英文及阿拉伯數字組成</li>
+                    <li>密碼中的<strong>英文字母皆為小寫</strong></li>
+                    <li>密碼中<strong>沒有空格</strong></li>
+                    <li>超過5次錯誤嘗試將暫時鎖定，需重新整理頁面</li>
+                    <li>請勿使用個人常用密碼或敏感密碼進行測試</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="password-form">
+            <div class="input-group">
+                <i class="fas fa-key"></i>
+                <input type="password" id="passwordInput" placeholder="請輸入密碼">
+            </div>
+            <button class="submit-btn" id="submitBtn">
+                <i class="fas fa-unlock-alt"></i> 解鎖內容
+            </button>
+        </div>
+        
+        <div class="message" id="message"></div>
+        
+        <div class="hidden-content" id="hiddenContent">
+            <h2><i class="fas fa-link"></i> 隱藏連結</h2>
+            <p>恭喜！您已成功解鎖以下連結：</p>
+            <br>
+            <div class="link-list">
+                <a href="https://drive.google.com/file/d/1NLfAP23dIfNM8KcAEdqlEJ77srw4eOrM/view" target="_blank" class="secret-link">
+                    <span>靚靚日曆2026，<br>支持環保所以e-version :)</span>
+                    <i class="fas fa-external-link-alt"></i>
+                </a>
+            </div>
+            
+            <div class="attempts-counter">
+                <i class="fas fa-info-circle"></i> 提示：<br>根據非正式統計，<br>目前已知世界末日預言成真機率為 <strong>0%</strong>，<br>宜家送個2026年Calendar比你，<br>諗吓2026想點過仲好啦！
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2026 我是彩蛋 | 破解密碼以獲得精美禮物</p>
+        </footer>
+    </div>
+
+    <script>
+        
+        // 設定正確密碼（這裡可以修改）
+        const correctPassword = "hkugoddess2026";
+        
+        // 獲取DOM元素
+        const passwordInput = document.getElementById('passwordInput');
+        const submitBtn = document.getElementById('submitBtn');
+        const message = document.getElementById('message');
+        const hiddenContent = document.getElementById('hiddenContent');
+        
+        // 嘗試次數計數器
+        let attempts = 0;
+        const maxAttempts = 5;
+        
+        // 提交按鈕點擊事件
+        submitBtn.addEventListener('click', checkPassword);
+        
+        // 輸入框按Enter鍵事件
+        passwordInput.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                checkPassword();
+            }
+        });
+        
+        // 點擊注意事項顯示密碼提示（僅供示範）
+        document.querySelector('.notice-section').addEventListener('click', function() {
+            if (attempts === 0) {
+                showMessage('提示：預設密碼為 secret123', 'success');
+                setTimeout(() => {
+                    message.style.display = 'none';
+                }, 2000);
+            }
+        });
+        
+        function checkPassword() {
+            const enteredPassword = passwordInput.value.trim();
+            attempts++;
+            
+            // 檢查是否超過嘗試次數
+            if (attempts >= maxAttempts) {
+                showMessage(`已超過最大嘗試次數 (${maxAttempts}次)，請重新整理頁面後再試。`, 'error');
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-ban"></i> 已鎖定';
+                submitBtn.style.background = 'linear-gradient(to right, #95a5a6, #7f8c8d)';
+                return;
+            }
+            
+            // 檢查密碼是否正確
+            if (enteredPassword === correctPassword) {
+                // 密碼正確
+                showMessage('密碼正確！正在解鎖內容...', 'success');
+                submitBtn.innerHTML = '<i class="fas fa-check"></i> 已解鎖';
+                submitBtn.style.background = 'linear-gradient(to right, #27ae60, #229954)';
+                
+                // 短暫延遲後顯示隱藏內容
+                setTimeout(() => {
+                    hiddenContent.style.display = 'block';
+                    message.style.display = 'none';
+                    submitBtn.disabled = true;
+                }, 1000);
+            } else {
+                // 密碼錯誤
+                const remainingAttempts = maxAttempts - attempts;
+                showMessage(`密碼錯誤！您還有 ${remainingAttempts} 次嘗試機會。`, 'error');
+                
+                // 清空輸入框並重新聚焦
+                passwordInput.value = '';
+                passwordInput.focus();
+                
+                // 錯誤動畫效果
+                passwordInput.style.borderColor = '#e74c3c';
+                setTimeout(() => {
+                    passwordInput.style.borderColor = '#e0e0e0';
+                }, 500);
+            }
+        }
+        
+        function showMessage(text, type) {
+            message.textContent = text;
+            message.className = 'message ' + type;
+            message.style.display = 'block';
+            
+            // 如果是錯誤訊息，3秒後自動隱藏
+            if (type === 'error') {
+                setTimeout(() => {
+                    message.style.display = 'none';
+                }, 3000);
+            }
+        }
+        
+        // 初始提示：如何修改密碼
+        console.log("提示：要修改密碼，請在JavaScript程式碼中將 'secret123' 改為您想要的密碼。");
+        console.log("提示：要修改連結，請在HTML中找到 class='secret-link' 的 <a> 標籤進行修改。");
+    </script>
+</body>
+</html>
